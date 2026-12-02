@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioApp — Biotecnología, Ingeniería Genética y Bioinformática</title>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --card: #121b24;
+      --card-2: #182430;
+      --text: #e6edf3;
+      --muted: #9fb0c0;
+      --accent: #2dd4bf;
+      --accent-2: #60a5fa;
+      --accent-3: #c084fc;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(45, 212, 191, 0.09), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(96, 165, 250, 0.09), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: rgba(45, 212, 191, 0.45);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(96, 165, 250, 0.2));
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    section {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      margin-bottom: 0;
+    }
+
+    .box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .chip-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .chip-btn.selected {
+      border-color: var(--accent-2);
+      background: rgba(96, 165, 250, 0.18);
+    }
+
+    .output {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-3);
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background: var(--accent);
+      color: #06201d;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .action-btn.secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    textarea.seq-input {
+      width: 100%;
+      min-height: 92px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .glossary-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .glossary-term {
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">BIOAPP • BIOTECNOLOGÍA, INGENIERÍA GENÉTICA Y BIOINFORMÁTICA</span>
+      <h1>Biotecnología e Ingeniería Genética</h1>
+      <p class="subtitle">
+        Guía interactiva sobre manipulación del ADN/ARN, edición génica, análisis bioinformático y aplicaciones moleculares.
+      </p>
+    </header>
+
+    <nav aria-label="Navegación principal">
+      <button class="tab-btn active" data-tab="ingenieria">Ingeniería genética</button>
+      <button class="tab-btn" data-tab="bioinformatica">Bioinformática</button>
+      <button class="tab-btn" data-tab="simulador">Simulador de ruta</button>
+      <button class="tab-btn" data-tab="biotecnologia">Áreas de biotecnología</button>
+      <button class="tab-btn" data-tab="glosario">Glosario y repaso</button>
+    </nav>
+
+    <!-- 1. INGENIERÍA GENÉTICA -->
+    <section id="ingenieria" class="active">
+      <h2>Ingeniería genética</h2>
+      <p>
+        Disciplina que diseña, corta, pega, edita o regula secuencias de ácidos nucleicos (ADN y ARN) para alterar rasgos biológicos, investigar funciones génicas o fabricar moléculas útiles.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>ADN recombinante</h3>
+          <p>Molécula de ADN formada combinando fragmentos de distintos orígenes mediante enzimas de restricción y ligasas, habitualmente en vectores.</p>
+        </div>
+        <div class="card">
+          <h3>CRISPR-Cas9 y variantes</h3>
+          <p>Sistema guiado por ARN que dirige nucleasas (Cas9, Cas12) o editores de bases/primos hacia secuencias específicas sin necesidad de diseñar proteínas desde cero para cada sitio.</p>
+        </div>
+        <div class="card">
+          <h3>Transgénicos, knockout y knock-in</h3>
+          <p>Añadir un gen foráneo (transgénesis), apagar un gen endógeno (knockout) o insertar una secuencia exacta en un locus concreto (knock-in).</p>
+        </div>
+        <div class="card">
+          <h3>Edición de ARN y regulación génica</h3>
+          <p>Interferencias (RNAi), oligonucleótidos antisentido o sistemas CRISPR inactivos (dCas9) que modulan la expresión sin alterar permanentemente la secuencia genómica.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Herramientas moleculares clave</h3>
+        <p>Toca cada herramienta para revisar su función y dónde se aplica:</p>
+        <div class="controls" id="tool-controls">
+          <button class="chip-btn selected" data-tool="crispr">CRISPR-Cas9</button>
+          <button class="chip-btn" data-tool="restriccion">Enzimas de restricción y ligasa</button>
+          <button class="chip-btn" data-tool="pcr">PCR, qPCR y secuenciación</button>
+          <button class="chip-btn" data-tool="vectores">Plásmidos, AAV y LNP</button>
+        </div>
+        <div class="output" id="tool-output"></div>
+      </div>
+    </section>
+
+    <!-- 2. BIOINFORMÁTICA -->
+    <section id="bioinformatica">
+      <h2>Bioinformática</h2>
+      <p>
+        Aplicación de algoritmos, bases de datos biológicas, estadística y modelos computacionales para almacenar, comparar, anotar e interpretar datos biológicos (genomas, transcriptomas, proteomas y variantes).
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Alineamiento y similitud de secuencias</h3>
+          <p>Comparación de secuencias de nucleótidos o aminoácidos (por ejemplo, con BLAST o alineadores múltiples) para detectar homología, dominios conservados y función probable.</p>
+        </div>
+        <div class="card">
+          <h3>Diseño de guías y cebadores</h3>
+          <p>Selección computacional de ARN guías para CRISPR o primers de PCR evaluando especificidad, temperatura de fusión y posibles efectos fuera de blanco (off-targets).</p>
+        </div>
+        <div class="card">
+          <h3>Genómica, transcriptómica y variantes</h3>
+          <p>Ensamblaje de lecturas de secuenciación, identificación de mutaciones/variantes y análisis de expresión génica entre condiciones experimentales.</p>
+        </div>
+        <div class="card">
+          <h3>Estructura e IA biológica</h3>
+          <p>Predicción de plegamiento proteico, interacciones moleculares y diseño de secuencias o enzimas asistido por aprendizaje automático.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Formatos y bases de datos habituales</h3>
+        <div class="controls" id="bioinfo-controls">
+          <button class="chip-btn selected" data-bio="fasta">FASTA y FASTQ</button>
+          <button class="chip-btn" data-bio="blast">BLAST y alineamiento</button>
+          <button class="chip-btn" data-bio="genomas">GenBank, Ensembl y UniProt</button>
+          <button class="chip-btn" data-bio="pipelines">Pipelines y ML en bio</button>
+        </div>
+        <div class="output" id="bioinfo-output"></div>
+      </div>
+
+      <div class="box">
+        <h3>Analizador rápido de secuencia de ADN</h3>
+        <p>Escribe o pega una secuencia de ADN (A, T, C, G) para calcular métricas básicas al instante:</p>
+        <textarea id="dna-input" class="seq-input" placeholder="Ejemplo: ATGCGTACGTTAGC...">ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</textarea>
+        <div class="btn-row">
+          <button class="action-btn" id="analyze-dna">Analizar ADN</button>
+          <button class="action-btn secondary" id="sample-dna">Cargar ejemplo</button>
+          <button class="action-btn secondary" id="clear-dna">Limpiar</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Longitud (pb)</div>
+            <div class="stat-val" id="dna-len">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Contenido GC</div>
+            <div class="stat-val" id="dna-gc">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Conteo A / T / C / G</div>
+            <div class="stat-val" id="dna-counts" style="font-size:0.92rem;">0 / 0 / 0 / 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Transcripción (ARN)</div>
+            <div class="stat-val" id="dna-rna" style="font-size:0.92rem;">-</div>
+          </div>
+        </div>
+
+        <div class="output" id="dna-extra">
+          <strong>Hebra complementaria (5' → 3'):</strong> <span id="dna-comp">-</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SIMULADOR PASO A PASO -->
+    <section id="simulador">
+      <h2>Simulador paso a paso de ingeniería genética</h2>
+      <p>Recorre las etapas clave desde el diseño de la secuencia hasta la validación del resultado.</p>
+
+      <div class="box">
+        <span class="step-badge" id="step-counter">PASO 1 DE 5</span>
+        <h3 id="step-title"></h3>
+        <p id="step-desc"></p>
+        <div class="output" id="step-detail"></div>
+        <div class="btn-row">
+          <button class="action-btn secondary" id="prev-step">Anterior</button>
+          <button class="action-btn" id="next-step">Siguiente paso</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ÁREAS DE BIOTECNOLOGÍA -->
+    <section id="biotecnologia">
+      <h2>Biotecnología aplicada</h2>
+      <p>
+        Aprovecha organismos vivos, células o enzimas para desarrollar productos y procesos en múltiples sectores.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Roja (médica y farmacéutica)</h3>
+          <p>Insulina humana recombinante, vacunas (subunidades, vectores, ARNm), terapias celulares/génicas y diagnóstico molecular.</p>
+        </div>
+        <div class="card">
+          <h3>Verde (agrícola)</h3>
+          <p>Mejora de cultivos frente a patógenos, sequía o salinidad, optimización de rendimiento y biofortificación.</p>
+        </div>
+        <div class="card">
+          <h3>Blanca (industrial)</h3>
+          <p>Enzimas para procesos químicos, biocombustibles, bioplásticos y fermentación de precisión.</p>
+        </div>
+        <div class="card">
+          <h3>Azul y gris (marina y ambiental)</h3>
+          <p>Biorremediación de contaminantes, tratamiento de residuos y exploración de biodiversidad microbiana o marina.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GLOSARIO Y REPASO -->
+    <section id="glosario">
+      <h2>Glosario rápido</h2>
+      <div class="glossary-item">
+        <div class="glossary-term">Vector</div>
+        <p style="margin-bottom:0;">Vehículo molecular (como un plásmido bacteriano o un vector viral) usado para transportar ADN o ARN a una célula huésped.</p>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Plásmido</div>
+        <p style="margin-bottom:0;">Molécula de ADN circular, generalmente de doble cadena y extracromosómica, muy usada como vector en bacterias.</p>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Promotor</div>
+        <p style="margin-bottom:0;">Región de ADN donde se une la maquinaria de transcripción para iniciar y regular la expresión de un gen.</p>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Contenido GC</div>
+        <p style="margin-bottom:0;">Porcentaje de bases guanina (G) y citosina (C) en una secuencia de ADN; influye en su estabilidad térmica y en el diseño de cebadores/guías.</p>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Off-target (efecto fuera de blanco)</div>
+        <p style="margin-bottom:0;">Corte o modificación no deseada en una región del genoma similar pero distinta a la secuencia objetivo.</p>
+      </div>
+
+      <div class="box">
+        <h3>Mini test de repaso</h3>
+        <p id="quiz-question"></p>
+        <div id="quiz-options"></div>
+        <div class="feedback" id="quiz-feedback"></div>
+        <div class="btn-row">
+          <button class="action-btn secondary" id="next-quiz">Siguiente pregunta</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Pestañas
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll("section");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.tab;
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        sections.forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+
+    // Herramientas de ingeniería genética
+    const toolData = {
+      crispr:
+        "<strong>CRISPR-Cas9:</strong> Usa un ARN guía (sgRNA) para ubicar una secuencia diana y la endonucleasa Cas9 realiza un corte de doble cadena (DSB). Permite disrupciones (NHEJ) o inserciones dirigidas con plantilla (HDR).",
+      restriccion:
+        "<strong>Enzimas de restricción y ligasa:</strong> Las endonucleasas de restricción cortan el ADN en motivos específicos (extremos cohesivos o romos) y la ADN ligasa une fragmentos compatibles para generar ADN recombinante.",
+      pcr:
+        "<strong>PCR, qPCR y secuenciación:</strong> La PCR amplifica fragmentos específicos de ADN; la qPCR mide cantidad/expresión en tiempo real; la secuenciación (Sanger o NGS) verifica la secuencia exacta base por base.",
+      vectores:
+        "<strong>Plásmidos, AAV y LNP:</strong> Los plásmidos son habituales en bacterias; los vectores virales adenoasociados (AAV) y las nanopartículas lipídicas (LNP) son sistemas muy usados para entregar ácidos nucleicos en células eucariotas."
+    };
+
+    const chipButtons = document.querySelectorAll("#tool-controls .chip-btn");
+    const toolOutput = document.getElementById("tool-output");
+
+    function setTool(key) {
+      toolOutput.innerHTML = toolData[key];
+    }
+
+    chipButtons.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chipButtons.forEach((c) => c.classList.remove("selected"));
+        chip.classList.add("selected");
+        setTool(chip.dataset.tool);
+      });
+    });
+    setTool("crispr");
+
+    // Bioinformática: formatos y bases
+    const bioinfoData = {
+      fasta:
+        "<strong>FASTA y FASTQ:</strong> FASTA guarda secuencias biológicas precedidas por una línea de encabezado con <code>&gt;</code>. FASTQ añade la calidad de lectura (Phred score) para cada base, clave en secuenciación masiva (NGS).",
+      blast:
+        "<strong>BLAST y alineamiento:</strong> Buscan regiones de similitud entre una secuencia consulta y bases de datos de secuencias para inferir parentesco evolutivo, función génica o identidad de un fragmento.",
+      genomas:
+        "<strong>GenBank, Ensembl y UniProt:</strong> Repositorios de referencia para secuencias de nucleótidos, anotaciones genómicas de organismos y características funcionales/estructurales de proteínas.",
+      pipelines:
+        "<strong>Pipelines y ML en bio:</strong> Flujos reproducibles encadenan control de calidad, alineamiento, llamada de variantes y anotación; los modelos de ML apoyan predicción de estructuras, variantes patogénicas o diseño de secuencias."
+    };
+
+    const bioChips = document.querySelectorAll("#bioinfo-controls .chip-btn");
+    const bioOutput = document.getElementById("bioinfo-output");
+
+    bioChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        bioChips.forEach((c) => c.classList.remove("selected"));
+        chip.classList.add("selected");
+        bioOutput.innerHTML = bioinfoData[chip.dataset.bio];
+      });
+    });
+    bioOutput.innerHTML = bioinfoData.fasta;
+
+    // Analizador de ADN
+    const dnaInput = document.getElementById("dna-input");
+    const dnaLen = document.getElementById("dna-len");
+    const dnaGc = document.getElementById("dna-gc");
+    const dnaCounts = document.getElementById("dna-counts");
+    const dnaRna = document.getElementById("dna-rna");
+    const dnaComp = document.getElementById("dna-comp");
+
+    const complementMap = { A: "T", T: "A", C: "G", G: "C" };
+
+    function analyzeDna() {
+      const cleaned = dnaInput.value.toUpperCase().replace(/[^ATCG]/g, "");
+      const len = cleaned.length;
+
+      if (len === 0) {
+        dnaLen.textContent = "0";
+        dnaGc.textContent = "0%";
+        dnaCounts.textContent = "0 / 0 / 0 / 0";
+        dnaRna.textContent = "-";
+        dnaComp.textContent = "-";
+        return;
+      }
+
+      let a = 0, t = 0, c = 0, g = 0;
+      let rna = "";
+      let comp = "";
+
+      for (const base of cleaned) {
+        if (base === "A") a++;
+        else if (base === "T") t++;
+        else if (base === "C") c++;
+        else if (base === "G") g++;
+
+        rna += base === "T" ? "U" : base;
+        comp += complementMap[base];
+      }
+
+      const gcPct = (((g + c) / len) * 100).toFixed(1);
+      dnaLen.textContent = String(len);
+      dnaGc.textContent = `${gcPct}%`;
+      dnaCounts.textContent = `${a} / ${t} / ${c} / ${g}`;
+      dnaRna.textContent = rna;
+      dnaComp.textContent = comp;
+    }
+
+    document.getElementById("analyze-dna").addEventListener("click", analyzeDna);
+    document.getElementById("sample-dna").addEventListener("click", () => {
+      dnaInput.value = "ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG";
+      analyzeDna();
+    });
+    document.getElementById("clear-dna").addEventListener("click", () => {
+      dnaInput.value = "";
+      analyzeDna();
+    });
+    analyzeDna();
+
+    // Simulador paso a paso
+    const steps = [
+      {
+        title: "1. Definición del objetivo y diseño in silico",
+        desc: "Se identifica el gen o región genómica a modificar y se diseña la construcción (gen de interés, promotor, marcador o ARN guía).",
+        detail: "Ejemplo: revisar secuencias de referencia y evitar sitios similares no deseados (off-targets)."
+      },
+      {
+        title: "2. Ensamblaje del constructo",
+        desc: "Se construye el inserto o vector combinando piezas de ADN mediante clonación, digestión/ligación o síntesis génica.",
+        detail: "El vector suele incluir un origen de replicación y un gen de selección (como resistencia a antibióticos o fluorescencia)."
+      },
+      {
+        title: "3. Entrega al sistema biológico",
+        desc: "El material genético se introduce en la célula o microorganismo huésped.",
+        detail: "Métodos comunes: transformación (bacterias), transfección, electroporación, vectores virales o nanopartículas lipídicas."
+      },
+      {
+        title: "4. Selección y cultivo",
+        desc: "Se aíslan las células que incorporaron el constructo frente a las que no lo hicieron.",
+        detail: "Solo las células con el marcador de selección sobreviven o se distinguen durante el cribado inicial."
+      },
+      {
+        title: "5. Verificación molecular y funcional",
+        desc: "Se confirma que el cambio ocurrió exactamente donde se esperaba y que produce el efecto buscado.",
+        detail: "Se comprueba mediante PCR, secuenciación de ADN, análisis de ARN/proteínas y ensayos fenotípicos."
+      }
+    ];
+
+    let currentStep = 0;
+    const stepCounter = document.getElementById("step-counter");
+    const stepTitle = document.getElementById("step-title");
+    const stepDesc = document.getElementById("step-desc");
+    const stepDetail = document.getElementById("step-detail");
+
+    function renderStep() {
+      const s = steps[currentStep];
+      stepCounter.textContent = `PASO ${currentStep + 1} DE ${steps.length}`;
+      stepTitle.textContent = s.title;
+      stepDesc.textContent = s.desc;
+      stepDetail.textContent = s.detail;
+    }
+
+    document.getElementById("prev-step").addEventListener("click", () => {
+      currentStep = (currentStep - 1 + steps.length) % steps.length;
+      renderStep();
+    });
+
+    document.getElementById("next-step").addEventListener("click", () => {
+      currentStep = (currentStep + 1) % steps.length;
+      renderStep();
+    });
+    renderStep();
+
+    // Mini test
+    const quizItems = [
+      {
+        q: "¿Qué enzima une fragmentos de ADN formando enlaces fosfodiéster?",
+        options: ["ADN ligasa", "Helicasa", "Primasa"],
+        correct: 0,
+        why: "La ADN ligasa sella los cortes en el esqueleto azúcar-fosfato del ADN."
+      },
+      {
+        q: "¿Qué elemento guía a Cas9 hacia una secuencia específica de ADN?",
+        options: ["Un ARN guía (sgRNA)", "Un ribosoma completo", "Una histona"],
+        correct: 0,
+        why: "El ARN guía se aparea por complementariedad de bases con la secuencia objetivo."
+      },
+      {
+        q: "¿Qué formato guarda secuencias junto con la calidad de lectura de cada base en secuenciación?",
+        options: ["FASTQ", "CSV puro", "MP3"],
+        correct: 0,
+        why: "FASTQ combina la secuencia de bases con puntuaciones de calidad asociadas a cada nucleótido."
+      }
+    ];
+
+    let quizIndex = 0;
+    const quizQuestion = document.getElementById("quiz-question");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizFeedback = document.getElementById("quiz-feedback");
+
+    function renderQuiz() {
+      const item = quizItems[quizIndex];
+      quizQuestion.textContent = `${quizIndex + 1}. ${item.q}`;
+      quizOptions.innerHTML = "";
+      quizFeedback.textContent = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          if (idx === item.correct) {
+            quizFeedback.style.color = "#2dd4bf";
+            quizFeedback.textContent = `¡Correcto! ${item.why}`;
+          } else {
+            quizFeedback.style.color = "#f87171";
+            quizFeedback.textContent = `No exactamente. ${item.why}`;
+          }
+        });
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    document.getElementById("next-quiz").addEventListener("click", () => {
+      quizIndex = (quizIndex + 1) % quizItems.length;
+      renderQuiz();
+    });
+    renderQuiz();
+  </script>
+</body>
+</html>
